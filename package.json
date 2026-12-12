@@ -1,6 +1,6 @@
 {
   "name": "flujolibre-ia",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Generador local de instrucciones para asistentes de IA, centrado en usuarios hispanohablantes con acceso móvil.",
   "license": "MIT",
