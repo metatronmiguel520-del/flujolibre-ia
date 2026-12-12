@@ -10,6 +10,57 @@ Todos los cambios relevantes de FlujoLibre IA se documentan en este archivo.
 - Formato común para las plantillas, plantilla base para copiar y guía breve para proponer una plantilla nueva mediante pull request.
 - Pruebas automatizadas que validan el formato y los recordatorios comunes de cada plantilla.
 
+## [0.4.0] - 2026-12-12
+
+### Cambiado
+
+- Pantalla «objetivo primero»: cabecera de beneficio con ejemplo
+  antes/después, campo de objetivo grande como primera acción y botón
+  **Preparar mi texto**.
+- Ejemplos y biblioteca de plantillas bajan debajo del objetivo, como
+  atajos. Los ejemplos se nombran por beneficio.
+- Contexto, restricciones, tipo de tarea, formato y tono se pliegan en
+  **Añadir detalles (opcional)**, con etiquetas en lenguaje llano.
+- **Texto corto por defecto**: un solo párrafo listo para pegar, con línea
+  de calidad según el tipo de tarea y protección contra datos inventados.
+  La versión **Completo, por secciones** queda a un toque, y se sugiere
+  cuando el texto es largo o se usa una plantilla.
+- Casilla «Si falta un dato importante, que me pregunte antes de
+  responder», marcada por defecto solo cuando no hay contexto.
+- El resultado es **editable**: si lo editas a mano, Copiar/Compartir usan
+  tu versión; si cambias el formulario, se regenera y se avisa.
+- Botones Copiar/Compartir pegados bajo el resultado en pantallas
+  pequeñas, **Guardar como archivo** como acción secundaria y botón
+  **Empezar de nuevo** con confirmación.
+- Contadores de caracteres solo cerca del límite.
+
+### Corregido (Fase 1: corrección técnica)
+
+- **Marcadores sin sustituir:** antes de copiar, compartir o guardar se
+  detectan los textos entre corchetes que queden en la idea o el contexto
+  (p. ej. `[tema]`) y se avisa con la lista concreta; se puede seguir de
+  todos modos o volver a editarlos con el foco en el campo.
+- **Privacidad sin JavaScript:** el formulario ya no puede enviar el texto
+  a la URL si el JavaScript falla o aún no cargó (`method="dialog"`, campos
+  sin `name`, `autocomplete="off"` y CSP con `form-action 'none'`).
+- Al usar una plantilla o un ejemplo, la vista se desplaza al objetivo y
+  el foco queda listo para editar los corchetes (respetando
+  `prefers-reduced-motion`), con aviso visible de los marcadores.
+- **Resultado desactualizado:** editar la idea o los detalles tras generar
+  marca el resultado como no al día en el momento; al copiar se actualiza
+  avisando, y las ediciones manuales del resultado nunca se pierden en
+  silencio (se pide confirmación).
+- Tests de flujo con DOM simulado (emulación en Node, no Android real) y
+  comprobación de que cada id usado por el JS existe en el HTML: 29/29.
+
+### Privacidad
+
+- **Los guardados locales quedan fuera de esta versión a propósito.** La
+  promesa actual es «no se guarda nada» y el diseño pide validarlos antes
+  con personas reales (teléfono compartido, qué se guarda, cómo se borra).
+  Hasta entonces: sin dependencias, sin red propia, sin analítica y sin
+  almacenamiento persistente, igual que en la 0.3.0.
+
 ## [0.3.0] - 2026-12-11
 
 ### Añadido

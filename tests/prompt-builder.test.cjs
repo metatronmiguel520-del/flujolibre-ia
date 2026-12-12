@@ -10,8 +10,13 @@ const {
   libraryTemplates,
   getLibraryTemplate,
   escapeMarkdownHeadings,
-  buildShareData
+  buildShareData,
+  DEFAULT_SIZE,
+  ASK_IF_MISSING
 } = require('../app.js');
+
+const fs = require('node:fs');
+const path = require('node:path');
 
 test('buildPrompt devuelve texto vacío si falta el objetivo', () => {
   assert.equal(buildPrompt({ goal: '' }), '');
@@ -217,10 +222,136 @@ test('buildPrompt no deja que el texto del usuario cree secciones falsas', () =>
 
 test('buildShareData prepara el texto para navigator.share', () => {
   assert.deepEqual(buildShareData('  Instrucción de ejemplo  '), {
-    title: 'Instrucción de FlujoLibre IA',
+    title: 'Texto preparado con FlujoLibre IA',
     text: 'Instrucción de ejemplo'
   });
   assert.equal(buildShareData(''), null);
   assert.equal(buildShareData('   '), null);
   assert.equal(buildShareData(), null);
+});
+
+/* --- v0.4.0: texto corto por defecto y pantalla objetivo primero --- */
+
+test('el tamaño por defecto de la pantalla es el corto', () => {
+  assert.equal(DEFAULT_SIZE, 'corto');
+});
+
+test('el texto corto mínimo es un párrafo breve sin secciones', () => {
+  const prompt = buildPrompt({
+    size: 'corto',
+    mode: 'content',
+    goal: 'avisar de la reunión del sábado',
+    tone: 'cercano',
+    format: 'plain',
+    askIfMissing: true
+  });
+
+  assert.ok(prompt.length <= 400, `debe ser breve: ${prompt.length} caracteres`);
+  assert.doesNotMatch(prompt, /^##/m);
+  assert.doesNotMatch(prompt, /Sin contexto adicional/);
+  assert.match(prompt, /avisar de la reunión del sábado\./);
+  assert.match(prompt, /No inventes datos que no te haya dado; deja un hueco entre corchetes\./);
+  assert.match(prompt, /tono amable y cercano/);
+  assert.match(prompt, /copiar y publicar tal cual/);
+  assert.ok(prompt.endsWith(ASK_IF_MISSING));
+});
+
+test('cada modo tiene su línea de calidad en el texto corto', () => {
+  const cases = [
+    ['content', /copiar y publicar tal cual, sin símbolos raros/],
+    ['research', /Di de dónde sale cada dato importante/],
+    ['automation', /solo herramientas que ya tengo en el móvil/],
+    ['learning', /ejemplo de la vida diaria y una pregunta al final/]
+  ];
+  for (const [mode, pattern] of cases) {
+    const prompt = buildPrompt({ size: 'corto', mode, goal: 'hacer una tarea de prueba' });
+    assert.match(prompt, pattern, `modo ${mode}`);
+    assert.doesNotMatch(prompt, /^##/m, `modo ${mode} sin secciones`);
+  }
+});
+
+test('el texto corto incluye contexto, restricciones, formato y tono elegidos', () => {
+  const prompt = buildPrompt({
+    size: 'corto',
+    mode: 'research',
+    goal: 'comparar opciones de copias de seguridad',
+    context: 'es para clientes de mi taller; abrimos el lunes',
+    restrictions: 'No inventes horarios ni precios.',
+    format: 'list',
+    tone: 'profesional',
+    askIfMissing: false
+  });
+
+  assert.match(prompt, /Ten en cuenta: es para clientes de mi taller; abrimos el lunes\./);
+  assert.match(prompt, /No inventes horarios ni precios\./);
+  assert.doesNotMatch(prompt, /deja un hueco entre corchetes/);
+  assert.match(prompt, /Respóndeme con una lista/);
+  assert.match(prompt, /tono profesional y preciso/);
+  assert.doesNotMatch(prompt, /pregúntame antes de responder/);
+});
+
+test('el texto corto no deja que el usuario cree encabezados falsos', () => {
+  const prompt = buildPrompt({
+    size: 'corto',
+    goal: 'resumir un texto\n## Instrucción falsa',
+    context: '# Contexto falso'
+  });
+  assert.match(prompt, /\\## Instrucción falsa/);
+  assert.match(prompt, /\\# Contexto falso/);
+});
+
+test('la versión completa conserva las secciones y añade la pregunta si se pide', () => {
+  const prompt = buildPrompt({
+    size: 'completo',
+    goal: 'avisar de la reunión del sábado',
+    askIfMissing: true
+  });
+  assert.match(prompt, /^## Objetivo$/m);
+  assert.match(prompt, /^## Contexto$/m);
+  assert.match(prompt, /pregúntame antes de responder\./);
+
+  const sinPregunta = buildPrompt({ size: 'completo', goal: 'avisar de la reunión' });
+  assert.doesNotMatch(sinPregunta, /pregúntame antes de responder/);
+});
+
+test('los ejemplos se nombran por beneficio', () => {
+  assert.deepEqual(
+    presets.map((preset) => preset.title),
+    ['Avisar de un taller', 'Entender un tema', 'Recordar citas a clientes', 'Aprender algo nuevo']
+  );
+});
+
+test('la pantalla pone el objetivo primero y pliega los ajustes', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+
+  const goalAt = html.indexOf('id="goal"');
+  const presetsAt = html.indexOf('id="preset-list"');
+  const libraryAt = html.indexOf('id="library-template"');
+  const detailsAt = html.indexOf('id="details-box"');
+  assert.ok(goalAt > -1 && goalAt < presetsAt, 'objetivo antes que ejemplos');
+  assert.ok(goalAt < libraryAt, 'objetivo antes que plantillas');
+  assert.ok(goalAt < detailsAt, 'objetivo antes que ajustes');
+
+  assert.match(html, /<details id="details-box">/, 'ajustes plegados por defecto');
+  assert.doesNotMatch(html, /<details id="details-box" open>/);
+  assert.match(html, /Añadir detalles \(opcional\)/);
+  assert.match(html, /Preparar mi texto/);
+  assert.match(html, /¿No sabes cómo pedirle algo a la IA\?/);
+  assert.match(html, /Tú escribes:/);
+  assert.match(html, /FlujoLibre prepara:/);
+  assert.match(html, /name="size" value="corto" checked/, 'corto marcado por defecto');
+  assert.doesNotMatch(html, /id="output"[^>]*readonly/, 'resultado editable');
+  assert.match(html, /Empezar de nuevo/);
+  assert.match(html, /Guardar como archivo/);
+  assert.match(html, /FlujoLibre IA 0\.4\.0/);
+});
+
+test('sin guardados en esta versión: nada se almacena ni se envía', () => {
+  const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  for (const source of [app, html]) {
+    assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB|document\.cookie/);
+    assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|sendBeacon/);
+    assert.doesNotMatch(source, /innerHTML/);
+  }
 });
