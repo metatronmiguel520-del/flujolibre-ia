@@ -4,8 +4,6 @@ Todos los cambios relevantes de FlujoLibre IA se documentan en este archivo.
 
 ## [0.3.0] - 2026-12-11
 
-Todavía no publicada: se prepara en local y la demo pública sigue en la 0.2.0.
-
 ### Añadido
 
 - Biblioteca inicial de plantillas revisadas (issue #3) con selector en la página: guion educativo, resumen de investigación, plan de estudio, automatización segura, publicación para pequeño negocio y explicación paso a paso.
