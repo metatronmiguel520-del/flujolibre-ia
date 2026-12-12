@@ -1,5 +1,5 @@
 /*
- * FlujoLibre IA 0.2.0
+ * FlujoLibre IA 0.3.0 (en preparación)
  * Script clásico: funciona al abrir index.html directamente y en GitHub Pages.
  * No realiza solicitudes de red ni guarda datos.
  */
@@ -117,8 +117,144 @@
     }
   ];
 
+  /*
+   * Biblioteca inicial de plantillas revisadas (issue #3).
+   * Cada plantilla rellena los campos existentes del formulario.
+   * Los textos entre corchetes son marcadores para sustituir por datos
+   * propios; nunca deben pegarse datos privados en un asistente de IA.
+   */
+  var libraryTemplates = [
+    {
+      id: 'guion-educativo',
+      title: 'Guion educativo',
+      description: 'Guion breve para enseñar un tema en vídeo, audio o clase, pensado para leerse desde el móvil.',
+      audience: 'Docentes, divulgadoras y personas que crean contenido educativo en español.',
+      inputs: ['Tema', 'Público y edad aproximada', 'Duración deseada'],
+      expectedOutput: 'Guion con apertura, idea principal, ejemplo cotidiano, cierre y una pregunta de repaso.',
+      mode: 'content',
+      goal: 'Escribir un guion educativo breve sobre [tema] para [público], con una duración aproximada de [duración].',
+      context: 'El guion se leerá o grabará desde el móvil. El público puede no tener conocimientos previos del tema.',
+      restrictions: 'Verifica los hechos antes de afirmarlos y señala lo que no puedas comprobar. No copies textos con derechos de autor: explícalo con palabras propias. No incluyas datos privados ni promesas de resultados.',
+      format: 'markdown',
+      tone: 'cercano',
+      detail: 'equilibrado'
+    },
+    {
+      id: 'resumen-investigacion',
+      title: 'Resumen de investigación',
+      description: 'Resumen ordenado de un tema separando hechos, opiniones y dudas por verificar.',
+      audience: 'Estudiantes y personas que necesitan entender un tema antes de decidir.',
+      inputs: ['Tema o pregunta', 'Para qué se usará el resumen', 'Nivel de conocimiento previo'],
+      expectedOutput: 'Resumen con hechos comprobables, puntos en debate, vacíos de información y siguientes pasos de verificación.',
+      mode: 'research',
+      goal: 'Resumir qué se sabe sobre [tema] y responder a esta pregunta: [pregunta].',
+      context: 'El resumen se usará para [uso]. Mi nivel previo es [nivel] y leo desde el móvil, así que necesito ideas claras y breves.',
+      restrictions: 'Separa hechos verificables de opiniones. No inventes fuentes, cifras ni enlaces; si algo no se puede verificar, dilo. Respeta los derechos de autor y no reproduzcas textos largos de otras personas. No incluyas datos privados.',
+      format: 'markdown',
+      tone: 'neutral',
+      detail: 'detallado'
+    },
+    {
+      id: 'plan-estudio',
+      title: 'Plan de estudio',
+      description: 'Plan realista por días para aprender algo nuevo con sesiones cortas desde el móvil.',
+      audience: 'Personas que estudian por su cuenta con poco tiempo diario.',
+      inputs: ['Qué quieres aprender', 'Minutos al día disponibles', 'Fecha o plazo orientativo'],
+      expectedOutput: 'Plan por días o semanas con sesiones cortas, práctica activa y una forma sencilla de comprobar el avance.',
+      mode: 'learning',
+      goal: 'Crear un plan de estudio para aprender [tema] dedicando [minutos] minutos al día durante [plazo].',
+      context: 'Estudio principalmente desde el móvil, a veces con conexión limitada. Mi nivel actual es [nivel].',
+      restrictions: 'No prometas resultados ni plazos garantizados. Propón materiales gratuitos o de bajo coste sin inventar enlaces. Incluye descansos y una alternativa para los días con menos tiempo. No pidas datos privados.',
+      format: 'table',
+      tone: 'cercano',
+      detail: 'equilibrado'
+    },
+    {
+      id: 'automatizacion-segura',
+      title: 'Automatización segura',
+      description: 'Flujo paso a paso para automatizar una tarea repetitiva con permisos mínimos y revisión humana.',
+      audience: 'Pequeños negocios y equipos sin personal técnico.',
+      inputs: ['Tarea repetitiva', 'Herramientas que ya usas', 'Quién revisa antes de enviar o publicar'],
+      expectedOutput: 'Flujo con entradas, pasos, revisión humana, forma de detenerlo y riesgos a vigilar.',
+      mode: 'automation',
+      goal: 'Diseñar una automatización sencilla y segura para [tarea repetitiva].',
+      context: 'Hoy hacemos esta tarea a mano usando [herramientas actuales]. No tenemos equipo técnico y trabajamos mucho desde el móvil.',
+      restrictions: 'Aplica permisos mínimos: nada de contraseñas, tokens ni datos privados en la instrucción. Incluye revisión humana antes de enviar mensajes o publicar, registro de lo hecho y una forma simple de detener el flujo. No afirmes que la automatización ya está funcionando.',
+      format: 'steps',
+      tone: 'profesional',
+      detail: 'detallado'
+    },
+    {
+      id: 'publicacion-negocio',
+      title: 'Publicación para pequeño negocio',
+      description: 'Texto breve y honesto para anunciar un producto o servicio sin inventar datos.',
+      audience: 'Pequeños negocios y emprendimientos que publican desde el móvil.',
+      inputs: ['Producto o servicio', 'Beneficio principal real', 'Cómo contactar o comprar'],
+      expectedOutput: 'Publicación corta con gancho, beneficio, llamada a la acción y marcadores para los datos que falten.',
+      mode: 'content',
+      goal: 'Escribir una publicación breve para anunciar [producto o servicio] destacando [beneficio principal].',
+      context: 'Es un negocio pequeño que vende a clientes de [zona o público]. La publicación se hará desde el móvil en [red social o canal].',
+      restrictions: 'No inventes precios, fechas, descuentos, testimonios ni resultados. Deja marcadores como [precio] para los datos que falten. No copies textos de otras marcas ni uses datos privados de clientes.',
+      format: 'plain',
+      tone: 'cercano',
+      detail: 'breve'
+    },
+    {
+      id: 'explicacion-paso-a-paso',
+      title: 'Explicación paso a paso',
+      description: 'Explicación clara de cómo hacer algo, un paso cada vez y con avisos de seguridad.',
+      audience: 'Personas que aprenden tareas prácticas desde el móvil.',
+      inputs: ['Tarea que quieres hacer', 'Dispositivo o herramientas disponibles', 'Tu nivel de experiencia'],
+      expectedOutput: 'Pasos numerados en orden, con qué comprobar en cada paso y qué hacer si algo sale mal.',
+      mode: 'learning',
+      goal: 'Explicar paso a paso cómo [tarea] usando [dispositivo o herramientas].',
+      context: 'Mi nivel es [nivel] y seguiré los pasos desde el móvil, así que cada paso debe ser corto y fácil de comprobar.',
+      restrictions: 'Un paso cada vez, sin saltos. Avisa antes de cualquier paso irreversible o que afecte a datos importantes. No pidas contraseñas ni datos privados y no des por hecho que tengo herramientas de pago.',
+      format: 'steps',
+      tone: 'directo',
+      detail: 'equilibrado'
+    }
+  ];
+
+  function getLibraryTemplate(id) {
+    for (var i = 0; i < libraryTemplates.length; i += 1) {
+      if (libraryTemplates[i].id === id) {
+        return libraryTemplates[i];
+      }
+    }
+    return null;
+  }
+
   function cleanText(value) {
     return typeof value === 'string' ? value.trim() : '';
+  }
+
+  /*
+   * Neutraliza encabezados Markdown escritos por la persona usuaria
+   * para que su texto no cree secciones falsas en la instrucción.
+   * Cubre encabezados ATX (# ...) y setext (=== / ---).
+   */
+  function escapeMarkdownHeadings(text) {
+    return text.split('\n').map(function (line) {
+      if (/^\s{0,3}#{1,6}(\s|$)/.test(line)) {
+        return line.replace('#', '\\#');
+      }
+      if (/^\s{0,3}(=+|-+)\s*$/.test(line)) {
+        return line.replace(/(\S)/, '\\$1');
+      }
+      return line;
+    }).join('\n');
+  }
+
+  function buildShareData(prompt) {
+    var text = cleanText(prompt);
+    if (!text) {
+      return null;
+    }
+    return {
+      title: 'Instrucción de FlujoLibre IA',
+      text: text
+    };
   }
 
   function pick(collection, key, fallbackKey) {
@@ -137,9 +273,10 @@
     var tone = pick(templates.tones, data.tone, 'neutral');
     var detail = pick(templates.details, data.detail, 'equilibrado');
     var format = templates.formats[data.format] || templates.formats.markdown;
-    var context = cleanText(data.context) || 'Sin contexto adicional.';
-    var restrictions = cleanText(data.restrictions) ||
+    var context = escapeMarkdownHeadings(cleanText(data.context)) || 'Sin contexto adicional.';
+    var restrictions = escapeMarkdownHeadings(cleanText(data.restrictions)) ||
       'No inventes datos; señala cualquier información importante que falte.';
+    goal = escapeMarkdownHeadings(goal);
 
     return [
       'Actúa como ' + mode.role + '.',
@@ -171,7 +308,11 @@
     module.exports = {
       templates: templates,
       buildPrompt: buildPrompt,
-      presets: presets
+      presets: presets,
+      libraryTemplates: libraryTemplates,
+      getLibraryTemplate: getLibraryTemplate,
+      escapeMarkdownHeadings: escapeMarkdownHeadings,
+      buildShareData: buildShareData
     };
   }
 
@@ -235,6 +376,33 @@
     setError('');
     output.value = prompt;
     setStatus('Instrucción generada. Revísala antes de pegarla en un asistente de IA.');
+    if (options && options.scrollToResult && typeof output.scrollIntoView === 'function') {
+      var reduceMotion = typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      output.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+    return prompt;
+  }
+
+  /*
+   * Copiar, compartir y descargar regeneran siempre desde el formulario
+   * actual, para no entregar nunca un texto desactualizado en silencio.
+   */
+  function currentPromptForExport() {
+    var prompt = buildPrompt(readForm());
+    var output = byId('output');
+
+    if (!prompt) {
+      output.value = '';
+      setError('Escribe primero tu objetivo. Sin objetivo no se puede generar una instrucción útil.');
+      setStatus('Falta el objetivo.');
+      byId('goal').focus();
+      return '';
+    }
+
+    setError('');
+    output.value = prompt;
     return prompt;
   }
 
@@ -252,17 +420,82 @@
     });
   }
 
-  function fillPreset(preset) {
-    byId('mode').value = preset.mode;
-    byId('goal').value = preset.goal;
-    byId('context').value = preset.context;
-    byId('restrictions').value = preset.restrictions;
-    byId('format').value = preset.format;
-    byId('tone').value = preset.tone;
-    byId('detail').value = preset.detail;
+  function formHasUserText(item) {
+    return ['goal', 'context', 'restrictions'].some(function (id) {
+      var current = byId(id).value.trim();
+      return current !== '' && current !== item[id].trim();
+    });
+  }
+
+  function fillFields(item, statusMessage) {
+    if (formHasUserText(item) &&
+        typeof window !== 'undefined' &&
+        typeof window.confirm === 'function' &&
+        !window.confirm('Ya tienes texto escrito en el formulario. ¿Quieres sustituirlo por «' + item.title + '»?')) {
+      setStatus('Se mantuvo tu texto. No se cargó «' + item.title + '».');
+      return;
+    }
+    byId('mode').value = item.mode;
+    byId('goal').value = item.goal;
+    byId('context').value = item.context;
+    byId('restrictions').value = item.restrictions;
+    byId('format').value = item.format;
+    byId('tone').value = item.tone;
+    byId('detail').value = item.detail;
     updateAllCounters();
     generatePrompt({ focusGoal: false });
-    setStatus('Ejemplo «' + preset.title + '» cargado. Puedes editarlo antes de usarlo.');
+    setStatus(statusMessage);
+  }
+
+  function fillPreset(preset) {
+    fillFields(preset, 'Ejemplo «' + preset.title + '» cargado. Puedes editarlo antes de usarlo.');
+  }
+
+  function fillLibraryTemplate(template) {
+    fillFields(
+      template,
+      'Plantilla «' + template.title + '» cargada. Sustituye los textos entre corchetes por tus datos, sin incluir información privada.'
+    );
+  }
+
+  function describeLibraryTemplate(template) {
+    var description = byId('library-description');
+    if (!description || !template) {
+      return;
+    }
+    description.textContent =
+      template.description +
+      ' Para quién: ' + template.audience +
+      ' Necesitarás: ' + template.inputs.join(', ') + '.' +
+      ' Resultado esperado: ' + template.expectedOutput;
+  }
+
+  function renderLibraryTemplates() {
+    var select = byId('library-template');
+    var applyButton = byId('library-apply');
+    if (!select || !applyButton) {
+      return;
+    }
+
+    libraryTemplates.forEach(function (template) {
+      var option = document.createElement('option');
+      option.value = template.id;
+      option.textContent = template.title;
+      select.appendChild(option);
+    });
+
+    describeLibraryTemplate(getLibraryTemplate(select.value));
+
+    select.addEventListener('change', function () {
+      describeLibraryTemplate(getLibraryTemplate(select.value));
+    });
+
+    applyButton.addEventListener('click', function () {
+      var template = getLibraryTemplate(select.value);
+      if (template) {
+        fillLibraryTemplate(template);
+      }
+    });
   }
 
   function renderPresets() {
@@ -293,7 +526,7 @@
   }
 
   function copyPrompt() {
-    var prompt = byId('output').value || generatePrompt();
+    var prompt = currentPromptForExport();
     if (!prompt) {
       return;
     }
@@ -312,8 +545,32 @@
     }
   }
 
+  function sharePrompt() {
+    var prompt = currentPromptForExport();
+    if (!prompt) {
+      return;
+    }
+
+    var shareData = buildShareData(prompt);
+    if (!shareData || !navigator.share ||
+        (typeof navigator.canShare === 'function' && !navigator.canShare(shareData))) {
+      setStatus('Tu navegador no permite compartir desde aquí. Usa el botón Copiar.');
+      return;
+    }
+
+    navigator.share(shareData).then(function () {
+      setStatus('Instrucción compartida.');
+    }).catch(function (error) {
+      if (error && error.name === 'AbortError') {
+        setStatus('Compartir cancelado. Tu instrucción sigue en pantalla.');
+      } else {
+        setStatus('No se pudo compartir. Usa el botón Copiar.');
+      }
+    });
+  }
+
   function downloadPrompt() {
-    var prompt = byId('output').value || generatePrompt();
+    var prompt = currentPromptForExport();
     if (!prompt) {
       return;
     }
@@ -334,11 +591,12 @@
 
   function init() {
     renderPresets();
+    renderLibraryTemplates();
     updateAllCounters();
 
     byId('prompt-form').addEventListener('submit', function (event) {
       event.preventDefault();
-      generatePrompt();
+      generatePrompt({ scrollToResult: true });
     });
 
     ['goal', 'context', 'restrictions'].forEach(function (id) {
@@ -351,6 +609,7 @@
     });
 
     byId('copy-button').addEventListener('click', copyPrompt);
+    byId('share-button').addEventListener('click', sharePrompt);
     byId('download-button').addEventListener('click', downloadPrompt);
   }
 
