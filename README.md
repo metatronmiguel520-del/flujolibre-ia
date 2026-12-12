@@ -46,6 +46,19 @@ También puedes empezar desde un ejemplo o una plantilla: el único campo obliga
   (emulación; la prueba en Android real sigue pendiente).
 - **Sin guardados locales en esta versión, a propósito:** la promesa sigue siendo «no se guarda nada». Guardar en el móvil solo se añadirá si se valida antes con personas reales, con activación explícita y borrado fácil.
 
+## Plantillas revisadas
+
+La carpeta [`plantillas/`](plantillas/README.md) reúne una biblioteca inicial de plantillas de texto revisables, pensadas para personas hispanohablantes que usan el móvil como dispositivo principal:
+
+- [Guion educativo](plantillas/guion-educativo.md)
+- [Resumen de investigación](plantillas/resumen-investigacion.md)
+- [Plan de estudio](plantillas/plan-de-estudio.md)
+- [Automatización segura con permisos mínimos](plantillas/automatizacion-segura.md)
+
+Cada plantilla declara objetivo, audiencia, entradas necesarias, restricciones y formato de salida, e incluye un ejemplo de entrada y un resumen de la salida esperada. Todas recuerdan verificar hechos, respetar los derechos de autor y no compartir datos privados. Ninguna ejecuta IA ni garantiza viralidad, ingresos o resultados: son textos para editar y revisar antes de usarlos.
+
+En esa misma carpeta está la guía breve para proponer una plantilla nueva mediante pull request, junto con una plantilla base para copiar.
+
 ## Biblioteca de plantillas (0.3.0)
 
 La versión 0.3.0 añade una biblioteca inicial de seis plantillas revisadas para el móvil: guion educativo, resumen de investigación, plan de estudio, automatización segura, publicación para pequeño negocio y explicación paso a paso. Cada plantilla declara para quién es, qué datos necesitas y qué resultado esperar, y rellena el formulario con marcadores editables entre corchetes. Las restricciones de cada plantilla recuerdan verificar hechos, respetar derechos de autor y no incluir datos privados.
@@ -81,7 +94,7 @@ Consulta [CHANGELOG.md](CHANGELOG.md) para el historial de versiones.
 
 Versión 0.4.0 publicada y en la demo. Es un prototipo funcional en evolución. Todavía no hay métricas de adopción, usuarios verificados ni contribuciones comunitarias verificadas que este proyecto pueda afirmar. No está afiliado a ningún proveedor de IA.
 
-Las prioridades actuales son probar en Android, mejorar accesibilidad, recoger feedback real de primeras personas usuarias y ampliar la biblioteca de plantillas con propuestas revisadas.
+Las prioridades actuales son probar en Android, mejorar accesibilidad, ampliar la biblioteca inicial de plantillas revisadas, ampliar las pruebas automatizadas y recoger feedback real de primeras personas usuarias.
 
 ## Contribuir
 
