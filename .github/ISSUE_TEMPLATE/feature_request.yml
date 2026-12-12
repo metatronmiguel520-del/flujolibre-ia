@@ -1,0 +1,65 @@
+name: Proponer una mejora
+description: Sugiere una función, plantilla o ejemplo útil para FlujoLibre IA.
+title: "[Mejora] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por la propuesta. No incluyas datos privados ni ejemplos reales con información de otras personas; usa casos inventados y seguros.
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué problema quieres resolver?
+      description: Explica la necesidad concreta, no solo la solución.
+      placeholder: Ejemplo, a las personas les cuesta preparar instrucciones para...
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: ¿Qué propones?
+      description: Describe la mejora, plantilla o ejemplo que te gustaría ver.
+      placeholder: Describe cómo funcionaría y dónde encajaría en la aplicación.
+    validations:
+      required: true
+  - type: textarea
+    id: ejemplo
+    attributes:
+      label: Ejemplo breve y seguro
+      description: Si propones una plantilla, incluye objetivo, contexto y restricciones de ejemplo.
+      placeholder: |
+        Objetivo:
+        Contexto:
+        Restricciones:
+    validations:
+      required: false
+  - type: textarea
+    id: publico
+    attributes:
+      label: ¿Para quién sería útil?
+      placeholder: Ejemplo, docentes, pequeños negocios, grupos comunitarios o personas que aprenden desde el móvil.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de propuesta
+      options:
+        - Nueva función
+        - Nueva plantilla o ejemplo precargado
+        - Mejora de accesibilidad
+        - Mejora de texto o documentación
+        - Otra mejora
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Privacidad y alcance
+      options:
+        - label: La propuesta no requiere cuentas, analítica ni enviar datos personales a un servidor.
+          required: false
+        - label: Revisé la propuesta y no contiene datos privados ni información de otras personas.
+          required: true
