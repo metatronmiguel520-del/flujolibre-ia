@@ -27,7 +27,7 @@ test('el viewport no bloquea el zoom del navegador', () => {
 
 test('cada campo tiene etiqueta y las ayudas enlazadas existen', () => {
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
-  const fields = ['mode', 'format', 'tone', 'detail', 'goal', 'context', 'restrictions', 'output'];
+  const fields = ['mode', 'format', 'tone', 'goal', 'context', 'restrictions', 'output'];
 
   for (const field of fields) {
     assert.match(html, new RegExp(`<label for="${field}">`), `${field} debe tener etiqueta asociada`);

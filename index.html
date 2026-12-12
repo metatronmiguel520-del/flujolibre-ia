@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FlujoLibre IA: generador local y gratuito de instrucciones para asistentes de IA, pensado para usuarios hispanohablantes con acceso móvil.">
-  <title>FlujoLibre IA 0.3.0</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="FlujoLibre IA: escribe tu idea en una frase y te preparamos el texto listo para pegar en tu asistente de IA. Gratis, sin cuenta, en español y móvil primero.">
+  <title>FlujoLibre IA 0.4.0</title>
   <style>
     :root {
       color-scheme: light;
@@ -16,12 +17,10 @@
       --accent: #146c43;
       --accent-dark: #0d4f30;
       --error: #9b1c1c;
-      --focus: #f2b705;
+      --focus: #8a5a00;
       --focus-dark: #8a6100;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       background: var(--bg);
@@ -29,13 +28,11 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
     }
-
     main {
       width: min(100%, 52rem);
       margin: 0 auto;
       padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
     }
-
     header, section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -43,32 +40,45 @@
       padding: 1.25rem;
       margin-bottom: 1rem;
     }
-
     h1, h2 { line-height: 1.2; overflow-wrap: break-word; }
     h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 9vw, 3.25rem); }
     h2 { margin-top: 0; font-size: 1.35rem; }
+    h3 { margin: 1.25rem 0 .25rem; font-size: 1.05rem; }
     p { margin: .5rem 0; overflow-wrap: break-word; }
     .muted, .help, .counter { color: var(--muted); }
     .help, .counter { font-size: .92rem; }
     .counter { display: block; text-align: right; margin-top: .25rem; }
-    .version { font-weight: 700; color: var(--accent-dark); }
-
+    .counter[hidden] { display: none; }
+    .tagline { font-size: 1.15rem; font-weight: 600; }
+    .trust { font-weight: 700; color: var(--accent-dark); }
+    .before-after {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      padding: .9rem;
+      margin-top: 1rem;
+      overflow-wrap: break-word;
+    }
+    .before-after p { margin: .35rem 0; }
+    .before-after .who { font-weight: 700; color: var(--accent-dark); }
+    .before-after blockquote {
+      margin: .25rem 0 .75rem;
+      padding-left: .75rem;
+      border-left: 3px solid var(--accent);
+    }
     label {
       display: block;
       font-weight: 700;
       margin-top: 1rem;
       overflow-wrap: break-word;
     }
-
     input, select, textarea, button {
       font: inherit;
       font-size: 1rem;
     }
-
     select, textarea, button {
       touch-action: manipulation;
     }
-
     select, textarea {
       width: 100%;
       min-height: 3rem;
@@ -80,23 +90,48 @@
       color: var(--text);
       overflow-wrap: break-word;
     }
-
     select { padding-right: 2.5rem; }
-
     textarea { resize: vertical; }
     textarea[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
-
     ::placeholder { color: var(--muted); opacity: 1; }
-
-    .grid {
-      display: grid;
-      gap: 0 1rem;
+    /* 18px evita el zoom automático de Android al tocar el campo. */
+    #goal { font-size: 1.125rem; }
+    #output { max-height: 16rem; overflow-y: auto; }
+    .grid { display: grid; gap: 0 1rem; }
+    @media (min-width: 42rem) { .grid { grid-template-columns: 1fr 1fr; } }
+    details {
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      padding: .25rem .9rem .9rem;
+      margin-top: 1.25rem;
     }
-
-    @media (min-width: 42rem) {
-      .grid { grid-template-columns: 1fr 1fr; }
+    summary { font-weight: 700; cursor: pointer; padding: .65rem 0; min-height: 2.75rem; }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      margin: 1rem 0 0;
+      padding: .5rem .9rem .9rem;
     }
-
+    legend { font-weight: 700; padding: 0 .35rem; }
+    .radio-row, .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.25rem;
+      margin-top: .35rem;
+    }
+    .radio-row label, .check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-weight: 400;
+      margin-top: 0;
+      min-height: 2.75rem;
+    }
+    input[type="radio"], input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--accent);
+    }
     .library-description {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -104,17 +139,24 @@
       padding: .8rem;
       margin-top: .75rem;
     }
-
     .preset-list, .actions {
       display: flex;
       flex-wrap: wrap;
       gap: .75rem;
       margin-top: .75rem;
     }
-
     .preset-list button { flex: 1 1 9rem; }
     .actions button { flex: 1 1 10rem; }
-
+    .actions.sticky {
+      position: sticky;
+      bottom: .5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+      padding: .6rem;
+      box-shadow: 0 .35rem 1rem rgb(23 33 27 / .16);
+      z-index: 1;
+    }
     button {
       min-height: 3rem;
       border-radius: 999px;
@@ -127,168 +169,185 @@
       line-height: 1.3;
       overflow-wrap: break-word;
     }
-
-    button.primary {
-      background: var(--accent);
-      color: #fff;
+    button.primary { background: var(--accent); color: #fff; }
+    button.linklike {
+      border: none;
+      background: none;
+      text-decoration: underline;
+      padding: .65rem .35rem;
     }
-
     button:hover { filter: brightness(.97); }
-
     :focus-visible {
       outline: 3px solid var(--focus-dark);
       outline-offset: 2px;
       box-shadow: 0 0 0 5px var(--focus);
     }
-
     textarea[aria-invalid="true"]:focus-visible {
       box-shadow: inset 0 0 0 1px var(--error), 0 0 0 5px var(--focus);
     }
-
     @media (max-width: 26rem) {
       header, section { padding: 1rem; }
       .actions button { flex-basis: 100%; }
     }
-
     @media (forced-colors: active) {
       :focus-visible { outline-color: Highlight; box-shadow: none; }
       button { border-color: ButtonText; }
     }
-
     .error {
       color: var(--error);
       font-weight: 700;
       min-height: 1.5em;
     }
-
-    .status {
-      min-height: 1.5em;
+    .notice {
+      background: #fff7e0;
+      border: 1px solid var(--focus);
+      border-radius: .65rem;
+      padding: .65rem .8rem;
       font-weight: 600;
     }
-
-    footer {
-      color: var(--muted);
-      padding: 0 .25rem 1.5rem;
-      font-size: .95rem;
-    }
+    .notice[hidden] { display: none; }
+    .status { min-height: 1.5em; font-weight: 600; }
+    footer { color: var(--muted); padding: 0 .25rem 1.5rem; font-size: .95rem; }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <p class="version">Versión 0.3.0</p>
       <h1>FlujoLibre IA</h1>
-      <p>Generador local y gratuito de instrucciones para asistentes de IA, pensado para personas hispanohablantes que usan el móvil como dispositivo principal.</p>
-      <p class="muted">No ejecuta modelos de IA. Te ayuda a preparar una instrucción clara para pegarla en el asistente que tú elijas.</p>
+      <p class="tagline">¿No sabes cómo pedirle algo a la IA?</p>
+      <p>Escribe tu idea en una frase y te preparamos el texto listo para pegar en ChatGPT, Gemini o el asistente que uses.</p>
+      <p class="trust">Gratis · Sin cuenta · Sin instalar nada<br>Tu texto no sale de tu móvil.</p>
+
+      <div id="before-after" class="before-after">
+        <p class="who">Tú escribes:</p>
+        <blockquote>«avisar de la reunión del sábado»</blockquote>
+        <p class="who">FlujoLibre prepara:</p>
+        <blockquote>«Escribe un aviso breve y amable para recordar la reunión del sábado. Incluye un hueco para la hora y el lugar. No inventes datos que no te haya dado.»</blockquote>
+        <div class="actions">
+          <button id="try-button" class="primary" type="button">Probar con mi idea</button>
+          <button id="hide-example-button" class="linklike" type="button">Entendido, ocultar</button>
+        </div>
+      </div>
+      <noscript><p class="muted">Activa JavaScript para preparar tu texto. Sin JavaScript, esta página solo muestra la explicación.</p></noscript>
     </header>
 
-    <section aria-labelledby="ejemplos-title">
-      <h2 id="ejemplos-title">Empieza con un ejemplo</h2>
-      <p>Estos botones rellenan el formulario con casos de uso editables. No envían tus datos a ningún sitio.</p>
-      <div id="preset-list" class="preset-list" aria-label="Ejemplos precargados"></div>
-      <noscript><p class="muted">Activa JavaScript para usar los ejemplos y generar instrucciones.</p></noscript>
-    </section>
-
-    <section aria-labelledby="biblioteca-title">
-      <h2 id="biblioteca-title">Biblioteca de plantillas</h2>
-      <p>Plantillas revisadas para tareas frecuentes. Elige una y pulsa «Usar plantilla»: rellena el formulario para que solo sustituyas los textos entre corchetes por tus datos. No envía nada a ningún sitio.</p>
-      <label for="library-template">Plantilla</label>
-      <select id="library-template" name="library-template" aria-describedby="library-description"></select>
-      <p id="library-description" class="library-description" aria-live="polite"></p>
-      <div class="actions">
-        <button id="library-apply" class="primary" type="button">Usar plantilla</button>
-      </div>
-      <noscript><p class="muted">Activa JavaScript para usar la biblioteca de plantillas.</p></noscript>
-    </section>
-
     <section aria-labelledby="formulario-title">
-      <h2 id="formulario-title">Prepara tu instrucción</h2>
-      <form id="prompt-form" novalidate>
-        <div class="grid">
-          <div>
-            <label for="mode">Tipo de tarea</label>
-            <p id="mode-help" class="help">Elige para qué usarás la instrucción. Puedes cambiarlo después de cargar un ejemplo.</p>
-            <select id="mode" name="mode" aria-describedby="mode-help">
-              <option value="content">Contenido</option>
-              <option value="research">Investigación</option>
-              <option value="automation">Automatización</option>
-              <option value="learning">Aprendizaje</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="format">Formato de entrega</label>
-            <p id="format-help" class="help">Cómo quieres recibir la respuesta, por ejemplo en Markdown o en pasos numerados.</p>
-            <select id="format" name="format" aria-describedby="format-help">
-              <option value="markdown">Markdown</option>
-              <option value="list">Lista</option>
-              <option value="table">Tabla</option>
-              <option value="steps">Pasos numerados</option>
-              <option value="plain">Texto plano</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="tone">Tono</label>
-            <p id="tone-help" class="help">Cómo debe sonar la respuesta. Si no tienes preferencia, deja Neutro.</p>
-            <select id="tone" name="tone" aria-describedby="tone-help">
-              <option value="neutral">Neutro</option>
-              <option value="cercano">Cercano</option>
-              <option value="profesional">Profesional</option>
-              <option value="directo">Directo</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="detail">Nivel de detalle</label>
-            <p id="detail-help" class="help">Cuánta explicación quieres: Breve es lo esencial y Detallado añade supuestos y alternativas.</p>
-            <select id="detail" name="detail" aria-describedby="detail-help">
-              <option value="breve">Breve</option>
-              <option value="equilibrado" selected>Equilibrado</option>
-              <option value="detallado">Detallado</option>
-            </select>
-          </div>
-        </div>
-
-        <label for="goal">Objetivo <span aria-hidden="true">*</span></label>
-        <p id="goal-help" class="help">Escribe qué quieres conseguir. Es el único campo obligatorio.</p>
-        <textarea id="goal" name="goal" rows="4" maxlength="500" required aria-required="true" aria-describedby="goal-help form-error" placeholder="Ejemplo: escribir un aviso breve para recordar una reunión comunitaria"></textarea>
-        <span class="counter" data-counter-for="goal" aria-hidden="true"></span>
-
-        <label for="context">Contexto</label>
-        <p id="context-help" class="help">Para quién es, en qué situación se usará y qué datos relevantes ya conoces.</p>
-        <textarea id="context" name="context" rows="4" maxlength="1000" aria-describedby="context-help" placeholder="Ejemplo: es para vecinos que leen mensajes desde el móvil"></textarea>
-        <span class="counter" data-counter-for="context" aria-hidden="true"></span>
-
-        <label for="restrictions">Restricciones</label>
-        <p id="restrictions-help" class="help">Qué debe evitar, qué límites tiene o qué datos no debe inventar.</p>
-        <textarea id="restrictions" name="restrictions" rows="3" maxlength="500" aria-describedby="restrictions-help" placeholder="Ejemplo: no inventes fechas ni enlaces"></textarea>
-        <span class="counter" data-counter-for="restrictions" aria-hidden="true"></span>
+      <h2 id="formulario-title">Prepara tu texto</h2>
+      <form id="prompt-form" method="dialog" autocomplete="off" novalidate>
+        <label for="goal">¿Qué quieres conseguir? <span aria-hidden="true">*</span></label>
+        <p id="goal-help" class="help">Es lo único obligatorio. Escríbelo como se lo dirías a una persona.</p>
+        <textarea id="goal" autocomplete="off" rows="3" maxlength="500" required aria-required="true" aria-describedby="goal-help form-error" placeholder="Ej.: avisar de la reunión del sábado"></textarea>
+        <span class="counter" data-counter-for="goal" aria-hidden="true" hidden></span>
 
         <p id="form-error" class="error" role="alert" aria-atomic="true"></p>
+        <p id="placeholder-notice" class="notice" role="alert" hidden></p>
 
         <div class="actions">
-          <button class="primary" type="submit">Generar instrucción</button>
+          <button class="primary" type="submit">Preparar mi texto</button>
         </div>
+
+        <h3>¿No sabes por dónde empezar? Toca un ejemplo:</h3>
+        <div id="preset-list" class="preset-list" aria-label="Ejemplos precargados"></div>
+
+        <h3>O usa una plantilla preparada:</h3>
+        <label for="library-template">Plantilla</label>
+        <select id="library-template" aria-describedby="library-description"></select>
+        <p id="library-description" class="library-description" aria-live="polite"></p>
+        <div class="actions">
+          <button id="library-apply" type="button">Usar plantilla</button>
+        </div>
+
+        <details id="details-box">
+          <summary>Añadir detalles (opcional)</summary>
+
+          <label for="context">¿Para quién es? ¿Algo más que deba saber?</label>
+          <p id="context-help" class="help">Por ejemplo: para quién es, cuándo o dónde pasa, o qué datos ya conoces.</p>
+          <textarea id="context" autocomplete="off" rows="3" maxlength="1000" aria-describedby="context-help" placeholder="Ej.: es para el grupo de vecinos; la reunión es a las 6 en el salón comunal"></textarea>
+          <span class="counter" data-counter-for="context" aria-hidden="true" hidden></span>
+
+          <label for="restrictions">¿Algo que deba evitar?</label>
+          <p id="restrictions-help" class="help">Qué no debe inventar, qué límites tiene o qué debe cuidar.</p>
+          <textarea id="restrictions" autocomplete="off" rows="3" maxlength="500" aria-describedby="restrictions-help" placeholder="Ej.: no inventes la hora ni el lugar"></textarea>
+          <span class="counter" data-counter-for="restrictions" aria-hidden="true" hidden></span>
+
+          <div class="grid">
+            <div>
+              <label for="mode">¿Qué quieres hacer?</label>
+              <p id="mode-help" class="help">Elige el tipo de ayuda que necesitas. Puedes cambiarlo cuando quieras.</p>
+              <select id="mode" aria-describedby="mode-help">
+                <option value="content" selected>Escribir algo</option>
+                <option value="research">Investigar</option>
+                <option value="automation">Organizar un proceso</option>
+                <option value="learning">Aprender</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="format">¿Cómo quieres la respuesta?</label>
+              <p id="format-help" class="help">Cómo quieres recibir la respuesta: texto normal, lista, pasos numerados…</p>
+              <select id="format" aria-describedby="format-help">
+                <option value="plain" selected>Texto normal</option>
+                <option value="list">Lista</option>
+                <option value="steps">Pasos numerados</option>
+                <option value="table">Tabla</option>
+                <option value="markdown">Markdown</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="tone">Tono</label>
+              <p id="tone-help" class="help">Cómo debe sonar la respuesta. Si no tienes preferencia, deja Cercano.</p>
+              <select id="tone" aria-describedby="tone-help">
+                <option value="cercano" selected>Cercano</option>
+                <option value="neutral">Neutro</option>
+                <option value="profesional">Profesional</option>
+                <option value="directo">Directo</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Tamaño del texto preparado</legend>
+            <div class="radio-row">
+              <label><input type="radio" name="size" value="corto" checked> Corto</label>
+              <label><input type="radio" name="size" value="completo"> Completo, por secciones</label>
+            </div>
+            <p class="help">El corto es un solo párrafo listo para pegar. El completo separa objetivo, contexto y restricciones.</p>
+          </fieldset>
+
+          <div class="check-row">
+            <label><input type="checkbox" id="ask-if-missing" checked> Si falta un dato importante, que me pregunte antes de responder</label>
+          </div>
+        </details>
       </form>
     </section>
 
     <section aria-labelledby="resultado-title">
-      <h2 id="resultado-title">Instrucción generada</h2>
-      <label for="output">Texto listo para revisar</label>
-      <p id="output-help" class="help">Revísalo y elimina cualquier dato privado antes de pegarlo en otro servicio.</p>
-      <textarea id="output" rows="14" readonly aria-describedby="output-help" placeholder="Aquí aparecerá tu instrucción."></textarea>
+      <h2 id="resultado-title">Tu texto listo para pegar</h2>
+      <label for="output">Revísalo y edítalo si quieres</label>
+      <p id="output-help" class="help">Quita cualquier dato privado antes de pegarlo en otro servicio. Si lo editas a mano, Copiar y Compartir usan tu versión editada.</p>
+      <p id="stale-notice" class="notice" role="alert" hidden>⚠️ Cambiaste tu idea o los detalles: este texto ya no está al día. Pulsa «Preparar mi texto» para actualizarlo, o Copiar y lo actualizaremos antes de copiar.</p>
+      <textarea id="output" autocomplete="off" rows="6" aria-describedby="output-help stale-notice" placeholder="Aquí aparecerá tu texto preparado."></textarea>
 
-      <div class="actions">
-        <button id="copy-button" type="button" aria-label="Copiar la instrucción generada">Copiar</button>
+      <p id="suggest-complete" class="help" hidden>¿Quieres un texto más detallado, por secciones?
+        <button id="complete-button" class="linklike" type="button">Preparar versión completa</button>
+      </p>
+
+      <div class="actions sticky">
+        <button id="copy-button" class="primary" type="button">Copiar</button>
         <button id="share-button" type="button">Compartir</button>
-        <button id="download-button" type="button" aria-label="Descargar la instrucción como archivo Markdown">Descargar Markdown</button>
+        <button id="download-button" class="linklike" type="button">Guardar como archivo</button>
+      </div>
+      <div class="actions">
+        <button id="restart-button" type="button">Empezar de nuevo</button>
       </div>
       <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
 
     <footer>
-      <p>FlujoLibre IA 0.3.0 funciona localmente en tu navegador: sin cuentas, sin analítica y sin almacenamiento persistente.</p>
+      <p>FlujoLibre IA 0.4.0 · Gratis y de código abierto (MIT)</p>
+      <p>Tu texto se prepara en tu móvil: no se envía a ningún servidor, no hay cuenta ni analítica y no se guarda nada.</p>
+      <p><a href="https://github.com/metatronmiguel520-del/flujolibre-ia">Ver el código en GitHub</a></p>
     </footer>
   </main>
 
