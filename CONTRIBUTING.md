@@ -16,6 +16,9 @@ No necesitas instalar dependencias para usar la aplicación:
 2. Abre `index.html` en un navegador moderno, manteniendo `app.js` en la misma carpeta.
 3. Prueba al menos un ejemplo precargado y un caso escrito por ti.
 4. Comprueba que copiar y descargar Markdown funcionan, o que aparece la alternativa manual de copia.
+5. Prueba con zoom del navegador (200 % y 400 %) y, si puedes, el flujo completo con una mano desde el móvil.
+
+Consulta [ACCESIBILIDAD.md](ACCESIBILIDAD.md) para la lista de comprobación en Android y el formato para registrar problemas.
 
 Si tu navegador bloquea alguna función al abrir el archivo localmente, indícalo en el reporte junto con el navegador y el dispositivo usados.
 
@@ -43,6 +46,7 @@ Usa la plantilla de error e incluye:
 - Qué esperabas y qué ocurrió.
 - Navegador y versión, si la conoces.
 - Dispositivo y sistema operativo, por ejemplo Android con Chrome.
+- Zoom, tamaño de pantalla o lector de pantalla usados, si aplica.
 - Si ocurre al abrir `index.html` localmente o desde una página publicada.
 
 Sustituye cualquier texto personal por un ejemplo inventado y seguro.

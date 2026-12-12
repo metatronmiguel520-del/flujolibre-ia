@@ -183,19 +183,30 @@
     return document.getElementById(id);
   }
 
-  function setStatus(message) {
-    var status = byId('status');
-    if (status) {
-      status.textContent = message;
+  function announce(el, message) {
+    if (!el) {
+      return;
     }
+    if (el.textContent === message && message) {
+      // Reanunciar el mismo mensaje: vaciar primero ayuda a que el lector
+      // de pantalla lo vuelva a anunciar en lugar de ignorar el cambio.
+      el.textContent = '';
+      window.setTimeout(function () {
+        el.textContent = message;
+      }, 50);
+    } else {
+      el.textContent = message;
+    }
+  }
+
+  function setStatus(message) {
+    announce(byId('status'), message);
   }
 
   function setError(message) {
     var error = byId('form-error');
     var goal = byId('goal');
-    if (error) {
-      error.textContent = message;
-    }
+    announce(error, message);
     if (goal) {
       if (message) {
         goal.setAttribute('aria-invalid', 'true');
@@ -234,7 +245,9 @@
 
     setError('');
     output.value = prompt;
-    setStatus('Instrucción generada. Revísala antes de pegarla en un asistente de IA.');
+    if (!options || options.announceStatus !== false) {
+      setStatus('Instrucción generada. Revísala antes de pegarla en un asistente de IA.');
+    }
     return prompt;
   }
 
@@ -261,7 +274,7 @@
     byId('tone').value = preset.tone;
     byId('detail').value = preset.detail;
     updateAllCounters();
-    generatePrompt({ focusGoal: false });
+    generatePrompt({ focusGoal: false, announceStatus: false });
     setStatus('Ejemplo «' + preset.title + '» cargado. Puedes editarlo antes de usarlo.');
   }
 

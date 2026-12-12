@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes de FlujoLibre IA se documentan en este archivo.
 
+## [Sin publicar]
+
+### Mejorado
+
+- Accesibilidad y uso con una mano en Android: botones y desplegables de 48 px, acciones principales a ancho completo en pantallas pequeñas y ayuda breve en cada desplegable.
+- Foco visible con ámbar oscuro de alto contraste, en lugar de solo amarillo claro sobre fondo blanco.
+- Los mensajes de éxito y error se anuncian de forma fiable con lector de pantalla, también cuando se repiten o al cargar un ejemplo.
+- Guía [ACCESIBILIDAD.md](ACCESIBILIDAD.md) con el flujo completo de prueba en Android y el formato para registrar problemas con dispositivo, navegador y pasos, sin datos privados.
+
 ## [0.2.0] - 2026-12-11
 
 ### Añadido
