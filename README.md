@@ -32,6 +32,19 @@ Si eliges el ejemplo **Aprender un concepto**, el formulario se rellena con un o
 
 También puedes empezar desde cero: el único campo obligatorio es el objetivo. Si dejas vacío el contexto o las restricciones, FlujoLibre IA usa textos por defecto prudentes, como pedir que no se inventen datos.
 
+## Plantillas revisadas
+
+La carpeta [`plantillas/`](plantillas/README.md) reúne una biblioteca inicial de plantillas de texto revisables, pensadas para personas hispanohablantes que usan el móvil como dispositivo principal:
+
+- [Guion educativo](plantillas/guion-educativo.md)
+- [Resumen de investigación](plantillas/resumen-investigacion.md)
+- [Plan de estudio](plantillas/plan-de-estudio.md)
+- [Automatización segura con permisos mínimos](plantillas/automatizacion-segura.md)
+
+Cada plantilla declara objetivo, audiencia, entradas necesarias, restricciones y formato de salida, e incluye un ejemplo de entrada y un resumen de la salida esperada. Todas recuerdan verificar hechos, respetar los derechos de autor y no compartir datos privados. Ninguna ejecuta IA ni garantiza viralidad, ingresos o resultados: son textos para editar y revisar antes de usarlos.
+
+En esa misma carpeta está la guía breve para proponer una plantilla nueva mediante pull request, junto con una plantilla base para copiar.
+
 ## Novedades de la versión 0.2.0
 
 - Ejemplos precargados por tipo de tarea: contenido, investigación, automatización y aprendizaje.
@@ -61,7 +74,7 @@ Consulta [CHANGELOG.md](CHANGELOG.md) para el historial de versiones.
 
 Versión 0.2.0. Es un prototipo funcional en evolución. Todavía no hay métricas de adopción, usuarios verificados ni contribuciones comunitarias verificadas que este proyecto pueda afirmar. No está afiliado a ningún proveedor de IA.
 
-Las prioridades actuales son probar en Android, mejorar accesibilidad, incorporar plantillas revisadas por la comunidad y ampliar las pruebas automatizadas.
+Las prioridades actuales son probar en Android, mejorar accesibilidad, ampliar la biblioteca inicial de plantillas revisadas y ampliar las pruebas automatizadas.
 
 ## Contribuir
 

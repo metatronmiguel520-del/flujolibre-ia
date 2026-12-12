@@ -2,6 +2,14 @@
 
 Todos los cambios relevantes de FlujoLibre IA se documentan en este archivo.
 
+## [Sin publicar]
+
+### Añadido
+
+- Biblioteca inicial de plantillas revisadas en `plantillas/`: guion educativo, resumen de investigación, plan de estudio y automatización segura con permisos mínimos.
+- Formato común para las plantillas, plantilla base para copiar y guía breve para proponer una plantilla nueva mediante pull request.
+- Pruebas automatizadas que validan el formato y los recordatorios comunes de cada plantilla.
+
 ## [0.2.0] - 2026-12-11
 
 ### Añadido

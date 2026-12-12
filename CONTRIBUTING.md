@@ -64,6 +64,17 @@ Para nuevas plantillas o ejemplos precargados:
 - Mantén los ejemplos editables y genéricos; no uses casos reales con datos privados.
 - Añade el ejemplo a `presets` en `app.js` solo si encaja con un tipo de tarea existente o si el issue propone también ese tipo nuevo.
 
+### Biblioteca de plantillas revisadas
+
+La carpeta `plantillas/` contiene la biblioteca inicial de plantillas revisables. Su [README](plantillas/README.md) define el formato común (objetivo, audiencia, entradas necesarias, restricciones, formato de salida, ejemplo de entrada y resumen de la salida esperada) y la guía breve para proponer una plantilla nueva mediante pull request.
+
+Para proponer una plantilla de la biblioteca:
+
+- Copia `plantillas/PLANTILLA.md`, rellena todas las secciones y abre un solo pull request por plantilla. Proponer una plantilla individual es una buena primera contribución.
+- Incluye el recordatorio de verificar hechos, respetar los derechos de autor y no compartir datos privados en las restricciones.
+- No afirmes que la plantilla ejecuta IA ni que garantiza viralidad, ingresos o resultados.
+- Ejecuta `npm test` antes de abrir el pull request.
+
 ## Estilo del proyecto
 
 - Sin dependencias externas salvo que exista una razón muy clara y se discuta antes.
