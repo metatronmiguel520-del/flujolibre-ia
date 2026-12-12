@@ -1,61 +1,239 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Generador local de instrucciones para IA en español, sin claves API.">
-<title>FlujoLibre IA</title>
-<style>
-:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.5}body{margin:0 auto;padding:1.25rem;max-width:48rem}h1{margin-bottom:.25rem}label{display:block;font-weight:600;margin-top:1rem}input,select,textarea,button{box-sizing:border-box;font:inherit;max-width:100%}input,select,textarea{width:100%;padding:.75rem;border:1px solid #888;border-radius:.5rem}textarea{min-height:6rem;resize:vertical}#output{min-height:15rem}button{padding:.7rem 1rem;margin:.65rem .4rem .3rem 0;border:1px solid #777;border-radius:.5rem;cursor:pointer}button[type=submit]{background:#215ca1;color:white;border-color:#215ca1}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #629df0;outline-offset:2px}small{display:block}footer{margin-top:2rem;border-top:1px solid #888;padding-top:1rem}.muted{opacity:.85}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FlujoLibre IA: generador local y gratuito de instrucciones para asistentes de IA, pensado para usuarios hispanohablantes con acceso móvil.">
+  <title>FlujoLibre IA 0.2.0</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --text: #17211b;
+      --muted: #526158;
+      --border: #c9d2ca;
+      --accent: #146c43;
+      --accent-dark: #0d4f30;
+      --error: #9b1c1c;
+      --focus: #f2b705;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(100%, 52rem);
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    header, section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2 { line-height: 1.2; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 9vw, 3.25rem); }
+    h2 { margin-top: 0; font-size: 1.35rem; }
+    p { margin: .5rem 0; }
+    .muted, .help, .counter { color: var(--muted); }
+    .help, .counter { font-size: .92rem; }
+    .counter { display: block; text-align: right; margin-top: .25rem; }
+    .version { font-weight: 700; color: var(--accent-dark); }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    input, select, textarea, button {
+      font: inherit;
+    }
+
+    select, textarea {
+      width: 100%;
+      margin-top: .35rem;
+      padding: .8rem;
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { resize: vertical; }
+    textarea[aria-invalid="true"] { border-color: var(--error); outline: 2px solid color-mix(in srgb, var(--error) 25%, transparent); }
+
+    .grid {
+      display: grid;
+      gap: 0 1rem;
+    }
+
+    @media (min-width: 42rem) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .preset-list, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-top: .75rem;
+    }
+
+    button {
+      min-height: 2.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      padding: .65rem 1rem;
+      background: #fff;
+      color: var(--accent-dark);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    button:hover { filter: brightness(.97); }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .error {
+      color: var(--error);
+      font-weight: 700;
+      min-height: 1.5em;
+    }
+
+    .status {
+      min-height: 1.5em;
+      font-weight: 600;
+    }
+
+    footer {
+      color: var(--muted);
+      padding: 0 .25rem 1.5rem;
+      font-size: .95rem;
+    }
+  </style>
 </head>
 <body>
-<header><h1>FlujoLibre IA</h1><p>Genera instrucciones estructuradas para tu asistente de IA. Sin cuenta, sin API y sin enviar tus textos a un servidor.</p></header>
-<main>
-<form id="builder">
-<label for="mode">Tipo de tarea</label>
-<select id="mode"><option value="content">Contenido digital</option><option value="research">Investigación</option><option value="automation">Automatización</option><option value="learning">Aprendizaje</option></select>
-<label for="goal">Objetivo (obligatorio)</label><textarea id="goal" required maxlength="4000" placeholder="Ej. Diseñar un guion original para un video educativo"></textarea>
-<label for="context">Contexto y audiencia</label><textarea id="context" maxlength="4000" placeholder="Ej. Público hispanohablante principiante"></textarea>
-<label for="limits">Recursos y restricciones</label><textarea id="limits" maxlength="3000" placeholder="Ej. Android, presupuesto cero, 2 horas"></textarea>
-<label for="format">Formato de entrega</label><select id="format"><option>Markdown, listo para copiar</option><option>Guía paso a paso</option><option>Tabla comparativa</option><option>Informe con recomendaciones</option></select>
-<button type="submit">Generar instrucción</button><button type="reset">Limpiar</button>
-</form>
-<label for="output">Instrucción generada (editable)</label><textarea id="output" spellcheck="false" placeholder="Aquí aparecerá tu instrucción"></textarea>
-<button id="copy" type="button">Copiar</button><button id="download" type="button">Guardar Markdown</button>
-<p id="status" role="status" aria-live="polite"></p>
-<small class="muted">La herramienta organiza texto; no ejecuta IA ni garantiza resultados. No introduzcas secretos, contraseñas ni datos personales innecesarios.</small>
-</main><footer>FlujoLibre IA v0.1.0 · MIT · Proyecto independiente.</footer>
-<script>
-'use strict';
-const templates = {
- content: ['Estratega y editor de contenido digital','Propón un enfoque original, un gancho, una estructura y una lista de revisión. Respeta derechos de autor y no prometas viralidad.'],
- research: ['Analista de investigación','Distingue hechos, hipótesis e incertidumbres. Cita fuentes verificables cuando tengas acceso y no inventes datos.'],
- automation: ['Diseñador de flujos de automatización','Define entradas, salidas, pasos, validaciones, manejo de errores y permisos mínimos. No ejecutes acciones externas sin autorización.'],
- learning: ['Tutor especializado','Explica de forma progresiva, usa ejemplos y ejercicios, y comprueba comprensión sin inventar referencias.']
-};
-function buildPrompt(mode, goal, context, limits, format) {
- const [role, method] = templates[mode];
- if (!goal.trim()) return '';
- return ['# Instrucción de trabajo', '## Rol\n' + role, '## Objetivo\n' + goal.trim(), '## Contexto\n' + (context.trim() || 'No especificado.'), '## Restricciones\n' + (limits.trim() || 'No especificadas.'), '## Método\n' + method, '## Entrega\n' + format + '.', '## Control de calidad\nVerifica la coherencia con el objetivo. Identifica supuestos, límites y pasos que requieran confirmación. Si falta información esencial, indícalo.'].join('\n\n');
-}
-const $ = id => document.getElementById(id);
-$('builder').addEventListener('submit', e => {
- e.preventDefault();
- const result = buildPrompt($('mode').value,$('goal').value,$('context').value,$('limits').value,$('format').value);
- if (!result) { $('status').textContent='Escribe un objetivo válido.'; return; }
- $('output').value = result; $('status').textContent='Instrucción generada.';
-});
-$('builder').addEventListener('reset', () => { $('output').value=''; $('status').textContent='Formulario limpio.'; });
-$('copy').addEventListener('click', async () => {
- if (!$('output').value.trim()) { $('status').textContent='Genera una instrucción primero.'; return; }
- try { await navigator.clipboard.writeText($('output').value); $('status').textContent='Texto copiado.'; }
- catch { $('output').focus(); $('output').select(); $('status').textContent='Selecciona Copiar en el menú de tu dispositivo.'; }
-});
-$('download').addEventListener('click', () => {
- if (!$('output').value.trim()) { $('status').textContent='Genera una instrucción primero.'; return; }
- const url = URL.createObjectURL(new Blob([$('output').value],{type:'text/markdown;charset=utf-8'}));
- const a = document.createElement('a'); a.href=url; a.download='instruccion-flujolibre.md'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('status').textContent='Descarga solicitada.';
-});
-</script>
-</body></html>
+  <main>
+    <header>
+      <p class="version">Versión 0.2.0</p>
+      <h1>FlujoLibre IA</h1>
+      <p>Generador local y gratuito de instrucciones para asistentes de IA, pensado para personas hispanohablantes que usan el móvil como dispositivo principal.</p>
+      <p class="muted">No ejecuta modelos de IA. Te ayuda a preparar una instrucción clara para pegarla en el asistente que tú elijas.</p>
+    </header>
+
+    <section aria-labelledby="ejemplos-title">
+      <h2 id="ejemplos-title">Empieza con un ejemplo</h2>
+      <p>Estos botones rellenan el formulario con casos de uso editables. No envían tus datos a ningún sitio.</p>
+      <div id="preset-list" class="preset-list" aria-label="Ejemplos precargados"></div>
+      <noscript><p class="muted">Activa JavaScript para usar los ejemplos y generar instrucciones.</p></noscript>
+    </section>
+
+    <section aria-labelledby="formulario-title">
+      <h2 id="formulario-title">Prepara tu instrucción</h2>
+      <form id="prompt-form" novalidate>
+        <div class="grid">
+          <div>
+            <label for="mode">Tipo de tarea</label>
+            <select id="mode" name="mode">
+              <option value="content">Contenido</option>
+              <option value="research">Investigación</option>
+              <option value="automation">Automatización</option>
+              <option value="learning">Aprendizaje</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="format">Formato de entrega</label>
+            <select id="format" name="format">
+              <option value="markdown">Markdown</option>
+              <option value="list">Lista</option>
+              <option value="table">Tabla</option>
+              <option value="steps">Pasos numerados</option>
+              <option value="plain">Texto plano</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="tone">Tono</label>
+            <select id="tone" name="tone">
+              <option value="neutral">Neutro</option>
+              <option value="cercano">Cercano</option>
+              <option value="profesional">Profesional</option>
+              <option value="directo">Directo</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="detail">Nivel de detalle</label>
+            <select id="detail" name="detail">
+              <option value="breve">Breve</option>
+              <option value="equilibrado" selected>Equilibrado</option>
+              <option value="detallado">Detallado</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="goal">Objetivo <span aria-hidden="true">*</span></label>
+        <p id="goal-help" class="help">Escribe qué quieres conseguir. Es el único campo obligatorio.</p>
+        <textarea id="goal" name="goal" rows="4" maxlength="500" required aria-describedby="goal-help form-error" placeholder="Ejemplo: escribir un aviso breve para recordar una reunión comunitaria"></textarea>
+        <span class="counter" data-counter-for="goal" aria-hidden="true"></span>
+
+        <label for="context">Contexto</label>
+        <p id="context-help" class="help">Para quién es, en qué situación se usará y qué datos relevantes ya conoces.</p>
+        <textarea id="context" name="context" rows="4" maxlength="1000" aria-describedby="context-help" placeholder="Ejemplo: es para vecinos que leen mensajes desde el móvil"></textarea>
+        <span class="counter" data-counter-for="context" aria-hidden="true"></span>
+
+        <label for="restrictions">Restricciones</label>
+        <p id="restrictions-help" class="help">Qué debe evitar, qué límites tiene o qué datos no debe inventar.</p>
+        <textarea id="restrictions" name="restrictions" rows="3" maxlength="500" aria-describedby="restrictions-help" placeholder="Ejemplo: no inventes fechas ni enlaces"></textarea>
+        <span class="counter" data-counter-for="restrictions" aria-hidden="true"></span>
+
+        <p id="form-error" class="error" role="alert"></p>
+
+        <div class="actions">
+          <button class="primary" type="submit">Generar instrucción</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="resultado-title">
+      <h2 id="resultado-title">Instrucción generada</h2>
+      <label for="output">Texto listo para revisar</label>
+      <p id="output-help" class="help">Revísalo y elimina cualquier dato privado antes de pegarlo en otro servicio.</p>
+      <textarea id="output" rows="14" readonly aria-describedby="output-help" placeholder="Aquí aparecerá tu instrucción."></textarea>
+
+      <div class="actions">
+        <button id="copy-button" type="button">Copiar</button>
+        <button id="download-button" type="button">Descargar Markdown</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      <p>FlujoLibre IA 0.2.0 funciona localmente en tu navegador: sin cuentas, sin analítica y sin almacenamiento persistente.</p>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
