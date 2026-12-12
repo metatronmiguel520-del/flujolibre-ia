@@ -11,8 +11,7 @@ Todos los cambios relevantes de FlujoLibre IA se documentan en este archivo.
 - Selector de nivel de detalle: breve, equilibrado o detallado.
 - Contadores de caracteres para objetivo, contexto y restricciones.
 - Plantillas de issues para errores y propuestas, plantilla de pull request y guía de contribución.
-- Pruebas automatizadas con `node:test` para la lógica de generación de instrucciones.
-- Workflow de GitHub Actions para ejecutar las pruebas en `push` y `pull_request`.
+- Pruebas automatizadas con `node:test` para la lógica de generación de instrucciones, ejecutables en local con `npm test`.
 
 ### Mejorado
 

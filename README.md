@@ -22,9 +22,9 @@ FlujoLibre IA no ejecuta modelos de IA ni se conecta a ningún proveedor. Te ayu
 4. Ajusta contexto, restricciones, formato, tono y nivel de detalle.
 5. Pulsa **Generar instrucción**, revisa el texto y cópialo o descárgalo como Markdown.
 
-### GitHub Pages
+### Demo en línea
 
-Cuando GitHub Pages esté activado para este repositorio, la misma aplicación podrá abrirse desde la URL pública del proyecto sin descargar archivos. Esta versión está preparada para ello, pero este README no afirma que la demo ya esté en línea.
+Puedes probar la versión actual sin descargar nada en la [demo pública de FlujoLibre IA](https://metatronmiguel520-del.github.io/flujolibre-ia/), publicada con GitHub Pages.
 
 ## Ejemplo breve
 
