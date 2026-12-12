@@ -2,7 +2,7 @@
 
 Generador local y gratuito de instrucciones para asistentes de IA, centrado en usuarios hispanohablantes con acceso móvil.
 
-**Versión actual: 0.2.0**
+**Versión actual: 0.3.0**
 
 FlujoLibre IA no ejecuta modelos de IA ni se conecta a ningún proveedor. Te ayuda a convertir una idea suelta en una instrucción clara —con objetivo, contexto, restricciones, tono, nivel de detalle y formato de entrega— para revisarla y pegarla en el asistente de IA que tú elijas.
 
@@ -18,19 +18,25 @@ FlujoLibre IA no ejecuta modelos de IA ni se conecta a ningún proveedor. Te ayu
 
 1. Descarga este repositorio o, como mínimo, `index.html` y `app.js` en la misma carpeta.
 2. Abre `index.html` en un navegador moderno.
-3. Elige un ejemplo precargado o escribe tu propio objetivo.
+3. Elige una plantilla de la biblioteca, un ejemplo precargado o escribe tu propio objetivo. Si eliges plantilla, sustituye los textos entre corchetes por tus datos.
 4. Ajusta contexto, restricciones, formato, tono y nivel de detalle.
-5. Pulsa **Generar instrucción**, revisa el texto y cópialo o descárgalo como Markdown.
+5. Pulsa **Generar instrucción** (la vista se desplaza al resultado), revisa el texto y cópialo, compártelo o descárgalo como Markdown.
 
-### GitHub Pages
+### Demo en línea
 
-Cuando GitHub Pages esté activado para este repositorio, la misma aplicación podrá abrirse desde la URL pública del proyecto sin descargar archivos. Esta versión está preparada para ello, pero este README no afirma que la demo ya esté en línea.
+Puedes probar la versión actual sin descargar nada en la [demo pública de FlujoLibre IA](https://metatronmiguel520-del.github.io/flujolibre-ia/), publicada con GitHub Pages.
 
 ## Ejemplo breve
 
 Si eliges el ejemplo **Aprender un concepto**, el formulario se rellena con un objetivo sobre copias de seguridad, un contexto pensado para aprender desde el móvil y restricciones para evitar tecnicismos. Al generar, obtienes una instrucción estructurada con secciones de objetivo, contexto, restricciones, tono y detalle, y formato de entrega.
 
 También puedes empezar desde cero: el único campo obligatorio es el objetivo. Si dejas vacío el contexto o las restricciones, FlujoLibre IA usa textos por defecto prudentes, como pedir que no se inventen datos.
+
+## Biblioteca de plantillas (0.3.0)
+
+La versión 0.3.0 añade una biblioteca inicial de seis plantillas revisadas para el móvil: guion educativo, resumen de investigación, plan de estudio, automatización segura, publicación para pequeño negocio y explicación paso a paso. Cada plantilla declara para quién es, qué datos necesitas y qué resultado esperar, y rellena el formulario con marcadores editables entre corchetes. Las restricciones de cada plantilla recuerdan verificar hechos, respetar derechos de autor y no incluir datos privados.
+
+También incluye: desplazamiento al resultado al generar, botón **Compartir** cuando el navegador lo permite (con **Copiar** como alternativa), regeneración desde el formulario actual al copiar/compartir/descargar para no entregar texto desactualizado, aviso antes de sobrescribir texto ya escrito al cargar una plantilla o ejemplo, contraste reforzado de foco y bordes, y neutralización de encabezados Markdown en el texto del usuario para que no cree secciones falsas.
 
 ## Novedades de la versión 0.2.0
 
@@ -59,9 +65,9 @@ Consulta [CHANGELOG.md](CHANGELOG.md) para el historial de versiones.
 
 ## Estado del proyecto
 
-Versión 0.2.0. Es un prototipo funcional en evolución. Todavía no hay métricas de adopción, usuarios verificados ni contribuciones comunitarias verificadas que este proyecto pueda afirmar. No está afiliado a ningún proveedor de IA.
+Versión 0.3.0. Es un prototipo funcional en evolución. Todavía no hay métricas de adopción, usuarios verificados ni contribuciones comunitarias verificadas que este proyecto pueda afirmar. No está afiliado a ningún proveedor de IA.
 
-Las prioridades actuales son probar en Android, mejorar accesibilidad, incorporar plantillas revisadas por la comunidad y ampliar las pruebas automatizadas.
+Las prioridades actuales son probar en Android, mejorar accesibilidad, recoger feedback real de primeras personas usuarias y ampliar la biblioteca de plantillas con propuestas revisadas.
 
 ## Contribuir
 
@@ -85,4 +91,4 @@ MIT. Consulta el archivo `LICENSE` del repositorio.
 
 ## English summary
 
-FlujoLibre IA is a Spanish-first, local prompt builder for mobile users. Version 0.2.0 adds task presets, tone and detail controls, clearer validation, character counters, mobile accessibility improvements, clipboard fallback, Markdown download, and automated tests for the prompt-building logic. It runs in the browser without external dependencies, API keys, analytics, or persistent storage. It does not run an AI model. No adoption metrics or verified community contributions are claimed yet. Contributions and reproducible bug reports are welcome.
+FlujoLibre IA is a Spanish-first, local prompt builder for mobile users. Version 0.3.0 adds an initial library of six reviewed Spanish templates, scroll-to-result, a Share button with Copy fallback, and several safety and accessibility fixes. Version 0.2.0 added task presets, tone and detail controls, clearer validation, character counters, mobile accessibility improvements, clipboard fallback, Markdown download, and automated tests. It runs in the browser without external dependencies, API keys, analytics, or persistent storage. It does not run an AI model. No adoption metrics or verified community contributions are claimed yet. Contributions and reproducible bug reports are welcome.
