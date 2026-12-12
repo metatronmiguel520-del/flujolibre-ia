@@ -10,6 +10,26 @@ Todos los cambios relevantes de FlujoLibre IA se documentan en este archivo.
 - Formato común para las plantillas, plantilla base para copiar y guía breve para proponer una plantilla nueva mediante pull request.
 - Pruebas automatizadas que validan el formato y los recordatorios comunes de cada plantilla.
 
+## [0.3.0] - 2026-12-11
+
+### Añadido
+
+- Biblioteca inicial de plantillas revisadas (issue #3) con selector en la página: guion educativo, resumen de investigación, plan de estudio, automatización segura, publicación para pequeño negocio y explicación paso a paso.
+- Cada plantilla declara descripción, audiencia, entradas necesarias y resultado esperado, y rellena los campos existentes con marcadores editables entre corchetes.
+- Botón **Compartir** con `navigator.share` cuando el navegador lo soporta, manteniendo **Copiar** como alternativa.
+- Al pulsar **Generar instrucción**, la vista se desplaza al resultado (respetando `prefers-reduced-motion`).
+
+### Corregido
+
+- Copiar, compartir y descargar regeneran siempre desde el formulario actual: ya no se entrega en silencio un texto desactualizado si el formulario cambió tras generar.
+- Cargar una plantilla o un ejemplo pide confirmación si ya hay texto escrito distinto, para no sobrescribirlo sin aviso.
+- Contraste del indicador de foco y del borde de los campos elevado por encima de 3:1.
+- Los encabezados Markdown escritos por la persona usuaria se neutralizan al generar, para que no creen secciones falsas en la instrucción.
+
+### Privacidad
+
+- La biblioteca y los arreglos siguen sin dependencias, sin solicitudes de red propias, sin analítica y sin almacenamiento persistente. Compartir usa el menú del propio navegador y solo cuando la persona pulsa el botón.
+
 ## [0.2.0] - 2026-12-11
 
 ### Añadido
@@ -19,8 +39,7 @@ Todos los cambios relevantes de FlujoLibre IA se documentan en este archivo.
 - Selector de nivel de detalle: breve, equilibrado o detallado.
 - Contadores de caracteres para objetivo, contexto y restricciones.
 - Plantillas de issues para errores y propuestas, plantilla de pull request y guía de contribución.
-- Pruebas automatizadas con `node:test` para la lógica de generación de instrucciones.
-- Workflow de GitHub Actions para ejecutar las pruebas en `push` y `pull_request`.
+- Pruebas automatizadas con `node:test` para la lógica de generación de instrucciones, ejecutables en local con `npm test`.
 
 ### Mejorado
 

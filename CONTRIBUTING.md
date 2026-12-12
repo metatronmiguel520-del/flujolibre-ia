@@ -75,6 +75,17 @@ Para proponer una plantilla de la biblioteca:
 - No afirmes que la plantilla ejecuta IA ni que garantiza viralidad, ingresos o resultados.
 - Ejecuta `npm test` antes de abrir el pull request.
 
+Para proponer una plantilla de la biblioteca (`libraryTemplates` en `app.js`), incluye:
+
+- `id` único en minúsculas con guiones, `title` y `description` breves.
+- `audience`: para quién es la plantilla.
+- `inputs`: lista de datos que la persona debe aportar.
+- `expectedOutput`: resumen de la salida esperada.
+- `mode`, `goal`, `context`, `restrictions`, `format`, `tone` y `detail` válidos, con marcadores editables entre corchetes en el objetivo.
+- Restricciones que recuerden verificar hechos, respetar derechos de autor y no incluir datos privados.
+- Sin promesas de viralidad, ingresos o resultados, y sin afirmar que la herramienta ejecuta IA.
+- Pruebas actualizadas: `npm test` debe seguir pasando.
+
 ## Estilo del proyecto
 
 - Sin dependencias externas salvo que exista una razón muy clara y se discuta antes.

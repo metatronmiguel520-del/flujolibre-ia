@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="FlujoLibre IA: generador local y gratuito de instrucciones para asistentes de IA, pensado para usuarios hispanohablantes con acceso móvil.">
-  <title>FlujoLibre IA 0.2.0</title>
+  <title>FlujoLibre IA 0.3.0</title>
   <style>
     :root {
       color-scheme: light;
@@ -12,11 +12,11 @@
       --surface: #ffffff;
       --text: #17211b;
       --muted: #526158;
-      --border: #c9d2ca;
+      --border: #66766a;
       --accent: #146c43;
       --accent-dark: #0d4f30;
       --error: #9b1c1c;
-      --focus: #f2b705;
+      --focus: #8a5a00;
     }
 
     * { box-sizing: border-box; }
@@ -84,6 +84,14 @@
       .grid { grid-template-columns: 1fr 1fr; }
     }
 
+    .library-description {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      padding: .8rem;
+      margin-top: .75rem;
+    }
+
     .preset-list, .actions {
       display: flex;
       flex-wrap: wrap;
@@ -135,7 +143,7 @@
 <body>
   <main>
     <header>
-      <p class="version">Versión 0.2.0</p>
+      <p class="version">Versión 0.3.0</p>
       <h1>FlujoLibre IA</h1>
       <p>Generador local y gratuito de instrucciones para asistentes de IA, pensado para personas hispanohablantes que usan el móvil como dispositivo principal.</p>
       <p class="muted">No ejecuta modelos de IA. Te ayuda a preparar una instrucción clara para pegarla en el asistente que tú elijas.</p>
@@ -146,6 +154,18 @@
       <p>Estos botones rellenan el formulario con casos de uso editables. No envían tus datos a ningún sitio.</p>
       <div id="preset-list" class="preset-list" aria-label="Ejemplos precargados"></div>
       <noscript><p class="muted">Activa JavaScript para usar los ejemplos y generar instrucciones.</p></noscript>
+    </section>
+
+    <section aria-labelledby="biblioteca-title">
+      <h2 id="biblioteca-title">Biblioteca de plantillas</h2>
+      <p>Plantillas revisadas para tareas frecuentes. Elige una y pulsa «Usar plantilla»: rellena el formulario para que solo sustituyas los textos entre corchetes por tus datos. No envía nada a ningún sitio.</p>
+      <label for="library-template">Plantilla</label>
+      <select id="library-template" name="library-template" aria-describedby="library-description"></select>
+      <p id="library-description" class="library-description" aria-live="polite"></p>
+      <div class="actions">
+        <button id="library-apply" class="primary" type="button">Usar plantilla</button>
+      </div>
+      <noscript><p class="muted">Activa JavaScript para usar la biblioteca de plantillas.</p></noscript>
     </section>
 
     <section aria-labelledby="formulario-title">
@@ -224,13 +244,14 @@
 
       <div class="actions">
         <button id="copy-button" type="button">Copiar</button>
+        <button id="share-button" type="button">Compartir</button>
         <button id="download-button" type="button">Descargar Markdown</button>
       </div>
       <p id="status" class="status" aria-live="polite"></p>
     </section>
 
     <footer>
-      <p>FlujoLibre IA 0.2.0 funciona localmente en tu navegador: sin cuentas, sin analítica y sin almacenamiento persistente.</p>
+      <p>FlujoLibre IA 0.3.0 funciona localmente en tu navegador: sin cuentas, sin analítica y sin almacenamiento persistente.</p>
     </footer>
   </main>
 
