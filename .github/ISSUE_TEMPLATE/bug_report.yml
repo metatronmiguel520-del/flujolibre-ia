@@ -50,6 +50,14 @@ body:
       placeholder: Ejemplo, teléfono Android o computadora con Windows
     validations:
       required: true
+  - type: input
+    id: accesibilidad
+    attributes:
+      label: Zoom, pantalla pequeña o lector de pantalla
+      description: Indica si usaste zoom del navegador, una pantalla pequeña o un lector de pantalla como TalkBack. Si no aplica, escribe "No aplica".
+      placeholder: Ejemplo, zoom al 200 % en Android sin lector de pantalla
+    validations:
+      required: false
   - type: dropdown
     id: entorno
     attributes:

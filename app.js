@@ -443,11 +443,24 @@
   var askTouched = false;
   var exportNotice = '';
 
-  function setStatus(message) {
-    var status = byId('status');
-    if (status) {
-      status.textContent = message;
+  function announce(el, message) {
+    if (!el) {
+      return;
     }
+    if (el.textContent === message && message) {
+      // Reanunciar el mismo mensaje: vaciar primero ayuda a que el lector
+      // de pantalla lo vuelva a anunciar en lugar de ignorar el cambio.
+      el.textContent = '';
+      window.setTimeout(function () {
+        el.textContent = message;
+      }, 50);
+    } else {
+      el.textContent = message;
+    }
+  }
+
+  function setStatus(message) {
+    announce(byId('status'), message);
   }
 
   function scrollToElement(element) {
@@ -497,9 +510,7 @@
   function setError(message) {
     var error = byId('form-error');
     var goal = byId('goal');
-    if (error) {
-      error.textContent = message;
-    }
+    announce(error, message);
     if (goal) {
       if (message) {
         goal.setAttribute('aria-invalid', 'true');
@@ -575,7 +586,9 @@
     setStaleNotice(false);
     resizeOutput();
     updateSuggestComplete(form);
-    setStatus('Tu texto está listo. Revísalo antes de pegarlo en tu asistente.');
+    if (!options || options.announceStatus !== false) {
+      setStatus('Tu texto está listo. Revísalo antes de pegarlo en tu asistente.');
+    }
     if (options && options.scrollToResult) {
       scrollToElement(output);
     }
@@ -743,7 +756,7 @@
       byId('ask-if-missing').checked = !item.context.trim();
     }
     updateAllCounters();
-    generatePrompt({ focusGoal: false });
+    generatePrompt({ focusGoal: false, announceStatus: false });
     setStatus(statusMessage);
     showPlaceholderNotice(
       findPlaceholders(item.goal).concat(

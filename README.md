@@ -59,7 +59,7 @@ También incluye: desplazamiento al resultado al generar, botón **Compartir** c
 - Selector de nivel de detalle: breve, equilibrado o detallado.
 - Validación clara cuando falta el objetivo.
 - Contadores de caracteres en los campos principales.
-- Mejoras de accesibilidad móvil: etiquetas asociadas, foco visible y mensajes de estado con `aria-live`.
+- Mejoras de accesibilidad móvil: etiquetas y ayudas en todos los campos, controles de 48 px pensados para una mano, foco visible de alto contraste y mensajes de estado con `aria-live`.
 - Copia al portapapeles con alternativa manual si el navegador la bloquea.
 - Descarga de la instrucción como archivo Markdown.
 - Pruebas automatizadas de la lógica de generación con `node:test`.
